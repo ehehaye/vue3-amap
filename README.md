@@ -16,6 +16,8 @@
 ## Features
 
 - 类型提示
+- 深色模式与可配置主题变量
+- 导出 `MAP_STYLES` 与 `MapStyle`，便于约束地图风格取值
 - 原生组件封装
   - [AMapControlBar](#amapcontrolbar)
   - [AMapGeolocation](#amapgeolocation)
@@ -111,7 +113,7 @@ const onDestroy = () => console.log('地图已销毁');
 
 | 属性 | 类型 | 默认值 | 说明 |
 | --- | --- | --- | --- |
-| `mapStyle` | `string` | `'normal'` | 地图风格，支持 `normal`、`macaron`、`graffiti`、`whitesmoke`、`dark`、`fresh`、`darkblue`、`blue`、`light`、`grey`，修改后实时切换 |
+| `mapStyle` | `MapStyle` | `'normal'` | 地图风格，可选值见导出的 `MAP_STYLES`，修改后实时切换 |
 
 | 事件 | 参数 | 说明 |
 | --- | --- | --- |
@@ -128,6 +130,67 @@ const onDestroy = () => console.log('地图已销毁');
 <a-map-map map-style="normal" @complete="onComplete" @destroy="onDestroy">
   <!-- 子组件 -->
 </a-map-map>
+```
+
+`MAP_STYLES` 与 `MapStyle` 已从包入口导出，便于消费方复用与约束取值：
+
+```ts
+import { MAP_STYLES, type MapStyle } from '@rthx/vue3-amap';
+
+const style: MapStyle = 'dark';
+// ['normal', 'macaron', 'graffiti', 'whitesmoke', 'dark', ...]
+console.log(MAP_STYLES);
+```
+
+#### 主题与样式变量
+
+引入 `@rthx/vue3-amap/dist/index.css` 后，地图控件与组件库内部 UI 的颜色即可通过 `--a-map-*` CSS 变量配置。默认值使用 `:where()` 声明（零优先级），消费方可在 `:root`、业务容器或 `<a-map-map>` 的任意祖先节点上直接覆盖，无需提高选择器优先级。
+
+> 样式变量仅控制地图控件与组件库 UI，底图配色请通过 `AMapMap` 的 `mapStyle` 属性设置。
+
+深色模式默认支持以下触发方式：
+
+- 宿主应用设置 `html[data-theme="dark"]`
+- 宿主应用设置 `html.dark`
+- 未显式设置主题时，跟随系统 `prefers-color-scheme`
+
+| 变量 | 浅色默认值 | 深色默认值 | 说明 |
+| --- | --- | --- | --- |
+| `--a-map-control-bg` | `#fff` | `#1f1f1f` | 控件背景色 |
+| `--a-map-control-bg-hover` | `#f0f0f0` | `#2b2b2b` | 控件悬停背景色 |
+| `--a-map-control-color` | `#000000d9` | `#ffffffd9` | 控件文字与图标颜色 |
+| `--a-map-control-color-hover` | `#40a9ff` | `#69b1ff` | 控件悬停文字颜色 |
+| `--a-map-control-border` | `#d9d9d9` | `#424242` | 控件边框颜色 |
+| `--a-map-control-border-hover` | `#40a9ff` | `#69b1ff` | 控件悬停边框颜色 |
+| `--a-map-control-divider` | `#eee` | `#303030` | 控件分隔线颜色 |
+| `--a-map-control-shadow` | `0 2px 8px #0000001f` | `0 2px 8px #00000080` | 控件阴影 |
+| `--a-map-panel-bg` | `#fff` | `#1f1f1f` | 信息窗体、菜单、输入提示背景色 |
+| `--a-map-panel-color` | `#000000d9` | `#ffffffd9` | 信息窗体、菜单文字颜色 |
+| `--a-map-panel-hover` | `#f5f5f5` | `#2b2b2b` | 信息窗体、菜单悬停背景色 |
+| `--a-map-text-secondary` | `#c1c1c1` | `#8c8c8c` | 次级文字颜色 |
+| `--a-map-scale-bg` | `hsla(0, 0%, 100%, 0.5)` | `rgba(0, 0, 0, 0.35)` | 比例尺背景色 |
+| `--a-map-scale-color` | `#333` | `#ffffffd9` | 比例尺文字与刻度颜色 |
+| `--a-map-controlbar-filter` | `none` | `invert(1) hue-rotate(180deg)` | 方向盘精灵图滤镜 |
+
+按宿主主题覆盖示例：
+
+```css
+/* 覆盖浅色变量 */
+:root {
+  --a-map-control-bg: #fafafa;
+  --a-map-control-color-hover: #8b5cf6;
+}
+
+/* 覆盖深色变量 */
+html[data-theme='dark'] {
+  --a-map-control-bg: #232323;
+  --a-map-control-color-hover: #b794f6;
+}
+
+/* 仅覆盖某个地图实例 */
+.my-map {
+  --a-map-control-bg: #f7f7f8;
+}
 ```
 
 #### AMapMarker
@@ -333,6 +396,14 @@ pnpm i
 
 ```sh
 pnpm dev
+```
+
+示例应用包含深色模式、桌面与移动端自适应布局、新手引导和移动端表格展开。首次进入管理页会自动展示教程，也可通过顶栏问号按钮随时重新打开。
+
+构建示例（生产构建会同时生成 `.gz` 与 `.br` 预压缩文件）：
+
+```sh
+pnpm build:example
 ```
 
 mock（开发阶段可选开启，避免频繁调用高德接口触发限额）
