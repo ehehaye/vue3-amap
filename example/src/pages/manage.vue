@@ -44,7 +44,7 @@
       bordered
       row-key="gfid"
       :size="isMobile ? 'small' : 'large'"
-      :columns
+      :columns="columns"
       :data-source="state.dataSource"
       :row-selection="{
         selectedRowKeys: state.selectedRowKeys,

@@ -2,7 +2,7 @@
   <div class="w-100 h-100 preview">
     <fence-view :fences="checkedFences" />
     <a-card v-show="fences.length" class="card">
-      <a-checkbox-group v-model:value="checkedGfids" :options />
+      <a-checkbox-group v-model:value="checkedGfids" :options="options" />
       <a-divider />
       <div>
         <a-qrcode :value="scanUrl" :size="180" />

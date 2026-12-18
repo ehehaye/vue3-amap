@@ -3,6 +3,8 @@ import config from './core/config';
 import * as components from './components';
 
 export * from './components';
+export { MAP_STYLES } from './components/Map/map-style';
+export type { MapStyle } from './components/Map/map-style';
 export { useInjectMap } from './components/Map/composable';
 export { ERR_DESC_MAP } from './core/error';
 

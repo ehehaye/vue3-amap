@@ -4,7 +4,7 @@
       class="fence-form"
       layout="inline"
       :model="config"
-      :rules
+      :rules="rules"
       :colon="false"
       @finish="handleSubmit"
     >
