@@ -15,16 +15,7 @@
 ## Preview
 
 <p align="center">
-  <img src="docs/images/preview.png" alt="围栏预览" width="100%" />
-</p>
-
-<p align="center">
-  <img src="docs/images/manage.png" alt="围栏管理" width="49%" />
-  <img src="docs/images/fence-edit.png" alt="围栏绘制" width="49%" />
-</p>
-
-<p align="center">
-  <img src="docs/images/sign-in.png" alt="移动端扫码签到" width="240" />
+  <img src="docs/images/fence-edit.png" alt="围栏绘制" width="100%" />
 </p>
 
 ## Features
@@ -168,25 +159,25 @@ console.log(MAP_STYLES);
 - 宿主应用设置 `html.dark`
 - 未显式设置主题时，跟随系统 `prefers-color-scheme`
 
-| 变量 | 浅色默认值 | 深色默认值 | 说明 |
+| 变量 | 浅色值 | 深色值 | 说明 |
 | --- | --- | --- | --- |
-| `--a-map-control-bg` | ![#fff](https://img.shields.io/badge/-ffffff-ffffff?style=flat-square) `#fff` | ![#1f1f1f](https://img.shields.io/badge/-1f1f1f-1f1f1f?style=flat-square) `#1f1f1f` | 控件背景色 |
-| `--a-map-control-bg-hover` | ![#f0f0f0](https://img.shields.io/badge/-f0f0f0-f0f0f0?style=flat-square) `#f0f0f0` | ![#2b2b2b](https://img.shields.io/badge/-2b2b2b-2b2b2b?style=flat-square) `#2b2b2b` | 控件悬停背景色 |
-| `--a-map-control-color` | ![#000](https://img.shields.io/badge/-000000-000000?style=flat-square) `#000000d9` | ![#fff](https://img.shields.io/badge/-ffffff-ffffff?style=flat-square) `#ffffffd9` | 控件文字与图标颜色 |
-| `--a-map-control-color-hover` | ![#40a9ff](https://img.shields.io/badge/-40a9ff-40a9ff?style=flat-square) `#40a9ff` | ![#69b1ff](https://img.shields.io/badge/-69b1ff-69b1ff?style=flat-square) `#69b1ff` | 控件悬停文字颜色 |
-| `--a-map-control-border` | ![#d9d9d9](https://img.shields.io/badge/-d9d9d9-d9d9d9?style=flat-square) `#d9d9d9` | ![#424242](https://img.shields.io/badge/-424242-424242?style=flat-square) `#424242` | 控件边框颜色 |
-| `--a-map-control-border-hover` | ![#40a9ff](https://img.shields.io/badge/-40a9ff-40a9ff?style=flat-square) `#40a9ff` | ![#69b1ff](https://img.shields.io/badge/-69b1ff-69b1ff?style=flat-square) `#69b1ff` | 控件悬停边框颜色 |
-| `--a-map-control-divider` | ![#eee](https://img.shields.io/badge/-eeeeee-eeeeee?style=flat-square) `#eee` | ![#303030](https://img.shields.io/badge/-303030-303030?style=flat-square) `#303030` | 控件分隔线颜色 |
-| `--a-map-control-shadow` | `0 2px 8px #0000001f` | `0 2px 8px #00000080` | 控件阴影 |
-| `--a-map-panel-bg` | ![#fff](https://img.shields.io/badge/-ffffff-ffffff?style=flat-square) `#fff` | ![#1f1f1f](https://img.shields.io/badge/-1f1f1f-1f1f1f?style=flat-square) `#1f1f1f` | 信息窗体、菜单、输入提示背景色 |
-| `--a-map-panel-color` | ![#000](https://img.shields.io/badge/-000000-000000?style=flat-square) `#000000d9` | ![#fff](https://img.shields.io/badge/-ffffff-ffffff?style=flat-square) `#ffffffd9` | 信息窗体、菜单文字颜色 |
-| `--a-map-panel-hover` | ![#f5f5f5](https://img.shields.io/badge/-f5f5f5-f5f5f5?style=flat-square) `#f5f5f5` | ![#2b2b2b](https://img.shields.io/badge/-2b2b2b-2b2b2b?style=flat-square) `#2b2b2b` | 信息窗体、菜单悬停背景色 |
-| `--a-map-text-secondary` | ![#c1c1c1](https://img.shields.io/badge/-c1c1c1-c1c1c1?style=flat-square) `#c1c1c1` | ![#8c8c8c](https://img.shields.io/badge/-8c8c8c-8c8c8c?style=flat-square) `#8c8c8c` | 次级文字颜色 |
-| `--a-map-scale-bg` | ![#fff](https://img.shields.io/badge/-ffffff-ffffff?style=flat-square) `hsla(0, 0%, 100%, 0.5)` | ![#000](https://img.shields.io/badge/-000000-000000?style=flat-square) `rgba(0, 0, 0, 0.35)` | 比例尺背景色 |
-| `--a-map-scale-color` | ![#333](https://img.shields.io/badge/-333333-333333?style=flat-square) `#333` | ![#fff](https://img.shields.io/badge/-ffffff-ffffff?style=flat-square) `#ffffffd9` | 比例尺文字与刻度颜色 |
+| `--a-map-control-bg` | <img src="https://img.shields.io/badge/-ffffff-ffffff?style=flat-square" alt="#ffffff" align="middle" /> `#fff` | <img src="https://img.shields.io/badge/-1f1f1f-1f1f1f?style=flat-square" alt="#1f1f1f" align="middle" /> `#1f1f1f` | 控件背景色 |
+| `--a-map-control-bg-hover` | <img src="https://img.shields.io/badge/-f0f0f0-f0f0f0?style=flat-square" alt="#f0f0f0" align="middle" /> `#f0f0f0` | <img src="https://img.shields.io/badge/-2b2b2b-2b2b2b?style=flat-square" alt="#2b2b2b" align="middle" /> `#2b2b2b` | 控件悬停背景色 |
+| `--a-map-control-color` | <img src="https://img.shields.io/badge/-262626-262626?style=flat-square" alt="#262626" align="middle" /> `#000000d9` | <img src="https://img.shields.io/badge/-dedede-dedede?style=flat-square" alt="#dedede" align="middle" /> `#ffffffd9` | 控件文字与图标颜色 |
+| `--a-map-control-color-hover` | <img src="https://img.shields.io/badge/-40a9ff-40a9ff?style=flat-square" alt="#40a9ff" align="middle" /> `#40a9ff` | <img src="https://img.shields.io/badge/-69b1ff-69b1ff?style=flat-square" alt="#69b1ff" align="middle" /> `#69b1ff` | 控件悬停文字颜色 |
+| `--a-map-control-border` | <img src="https://img.shields.io/badge/-d9d9d9-d9d9d9?style=flat-square" alt="#d9d9d9" align="middle" /> `#d9d9d9` | <img src="https://img.shields.io/badge/-424242-424242?style=flat-square" alt="#424242" align="middle" /> `#424242` | 控件边框颜色 |
+| `--a-map-control-border-hover` | <img src="https://img.shields.io/badge/-40a9ff-40a9ff?style=flat-square" alt="#40a9ff" align="middle" /> `#40a9ff` | <img src="https://img.shields.io/badge/-69b1ff-69b1ff?style=flat-square" alt="#69b1ff" align="middle" /> `#69b1ff` | 控件悬停边框颜色 |
+| `--a-map-control-divider` | <img src="https://img.shields.io/badge/-eeeeee-eeeeee?style=flat-square" alt="#eeeeee" align="middle" /> `#eee` | <img src="https://img.shields.io/badge/-303030-303030?style=flat-square" alt="#303030" align="middle" /> `#303030` | 控件分隔线颜色 |
+| `--a-map-control-shadow` | <img src="https://img.shields.io/badge/-e0e0e0-e0e0e0?style=flat-square" alt="#e0e0e0" align="middle" /> `0 2px 8px #0000001f` | <img src="https://img.shields.io/badge/-0f0f0f-0f0f0f?style=flat-square" alt="#0f0f0f" align="middle" /> `0 2px 8px #00000080` | 控件阴影 |
+| `--a-map-panel-bg` | <img src="https://img.shields.io/badge/-ffffff-ffffff?style=flat-square" alt="#ffffff" align="middle" /> `#fff` | <img src="https://img.shields.io/badge/-1f1f1f-1f1f1f?style=flat-square" alt="#1f1f1f" align="middle" /> `#1f1f1f` | 信息窗体、菜单、输入提示背景色 |
+| `--a-map-panel-color` | <img src="https://img.shields.io/badge/-262626-262626?style=flat-square" alt="#262626" align="middle" /> `#000000d9` | <img src="https://img.shields.io/badge/-dedede-dedede?style=flat-square" alt="#dedede" align="middle" /> `#ffffffd9` | 信息窗体、菜单文字颜色 |
+| `--a-map-panel-hover` | <img src="https://img.shields.io/badge/-f5f5f5-f5f5f5?style=flat-square" alt="#f5f5f5" align="middle" /> `#f5f5f5` | <img src="https://img.shields.io/badge/-2b2b2b-2b2b2b?style=flat-square" alt="#2b2b2b" align="middle" /> `#2b2b2b` | 信息窗体、菜单悬停背景色 |
+| `--a-map-text-secondary` | <img src="https://img.shields.io/badge/-c1c1c1-c1c1c1?style=flat-square" alt="#c1c1c1" align="middle" /> `#c1c1c1` | <img src="https://img.shields.io/badge/-8c8c8c-8c8c8c?style=flat-square" alt="#8c8c8c" align="middle" /> `#8c8c8c` | 次级文字颜色 |
+| `--a-map-scale-bg` | <img src="https://img.shields.io/badge/-ffffff-ffffff?style=flat-square" alt="#ffffff" align="middle" /> `hsla(0, 0%, 100%, 0.5)` | <img src="https://img.shields.io/badge/-141414-141414?style=flat-square" alt="#141414" align="middle" /> `rgba(0, 0, 0, 0.35)` | 比例尺背景色 |
+| `--a-map-scale-color` | <img src="https://img.shields.io/badge/-333333-333333?style=flat-square" alt="#333333" align="middle" /> `#333` | <img src="https://img.shields.io/badge/-dedede-dedede?style=flat-square" alt="#dedede" align="middle" /> `#ffffffd9` | 比例尺文字与刻度颜色 |
 | `--a-map-controlbar-filter` | `none` | `invert(1) hue-rotate(180deg)` | 方向盘精灵图滤镜 |
 
-> 色块由徽章图片渲染（Markdown 渲染器会过滤内联 `style`，无法直接用 HTML 上色），仅作视觉参考；带透明度的值按不透明底色显示，精确取值以代码文本为准。
+> 色卡由徽章图片渲染（Markdown 渲染器会过滤内联 `style`，无法直接用 HTML 上色），仅作视觉参考；徽章色值不支持透明度，带 alpha 的取值按叠加在对应主题表面（浅色 `#fff`、深色 `#1f1f1f`）后的实际呈现取色，阴影只取其中的颜色部分，精确取值以代码文本为准。
 
 按宿主主题覆盖示例：
 
