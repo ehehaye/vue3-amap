@@ -1,5 +1,7 @@
 # Changelog
 
+## [0.2.0](https://github.com/ehehaye/vue3-amap/compare/v0.1.16...v0.2.0) (2026-12-18)
+
 ## [0.1.16](https://github.com/ehehaye/vue3-amap/compare/v0.1.15...v0.1.16) (2025-04-25)
 
 ## [0.1.15](https://github.com/ehehaye/vue3-amap/compare/v0.1.14...v0.1.15) (2025-02-18)
