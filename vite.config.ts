@@ -3,11 +3,8 @@ import vue from '@vitejs/plugin-vue';
 import eslint from 'vite-plugin-eslint2';
 import svgLoader from 'vite-svg-loader';
 import path from 'path';
-import fs from 'fs';
 import { codeInspectorPlugin } from 'code-inspector-plugin';
-import dts from 'vite-plugin-dts';
 import TurboConsole from 'unplugin-turbo-console/vite';
-import tsConfig from './tsconfig.json';
 import pkg from './package.json';
 
 const resolve = (...paths: string[]) => path.resolve(__dirname, ...paths);
@@ -32,9 +29,15 @@ export const commonConfig: UserConfig = {
       bundler: 'vite',
     }),
     TurboConsole({
-      specifiedEditor: 'code',
-      extendedPathFileNames: ['index'],
-      port: 3890,
+      launchEditor: {
+        specifiedEditor: 'code',
+      },
+      highlight: {
+        extendedPathFileNames: ['index'],
+      },
+      server: {
+        port: 3890,
+      },
     }),
   ],
   resolve: {
@@ -51,42 +54,9 @@ export default defineConfig(({ mode }) => {
   const esDir = resolve('es');
   const distDir = resolve('dist');
 
-  const { paths = {} } = tsConfig.compilerOptions;
-
-  const directories = fs.readdirSync(resolve('node_modules/.pnpm'));
-  const vueSharedDir = directories.find((dir) =>
-    /^@vue\+shared@\d+\.\d+\.\d+$/.test(dir),
-  );
-
-  if (vueSharedDir) {
-    Object.assign(paths, {
-      // https://github.com/qmhc/vite-plugin-dts/blob/main/README.md#type-errors-that-are-unable-to-infer-types-from-packages-in-node_modules
-      '@vue/shared': [
-        `node_modules/.pnpm/${vueSharedDir}/node_modules/@vue/shared/dist/shared.esm-bundler.js`,
-      ],
-    });
-  }
-
   return mergeConfig(
     commonConfig,
     {
-      plugins: [
-        dts({
-          beforeWriteFile: (filePath, content) => {
-            if (filePath === `${esDir}/index.d.ts`) {
-              content = `/// <reference path="../types/index.d.ts" />\n${content}`;
-            }
-            return { filePath, content };
-          },
-          include: ['src', 'types'],
-          outDir: esDir,
-          staticImport: true,
-          // 需开启，否则使用中无法正确识别组件
-          cleanVueFileName: true,
-          tsconfigPath: resolve('tsconfig.json'),
-          compilerOptions: { paths },
-        }),
-      ],
       build: {
         emptyOutDir: true,
         copyPublicDir: false,
