@@ -1,12 +1,23 @@
-import { App, Plugin } from 'vue';
+import type { App, Component, Plugin } from 'vue';
 
-export const withInstall = <T>(comp: T, plugins: string[] = []) => {
-  type P = { plugins?: string[] };
+export type WithInstall<T extends Component> = T &
+  Plugin & {
+    name?: string;
+    plugins: string[];
+  };
 
-  // eslint-disable-next-line @typescript-eslint/no-explicit-any
-  const c = comp as any;
-  c.plugins = plugins;
-  c.install = (app: App) => app.component(c.name || c.name, comp);
+export const withInstall = <T extends Component>(
+  comp: T,
+  plugins: string[] = [],
+): WithInstall<T> => {
+  const component = comp as WithInstall<T>;
 
-  return comp as T & P & Plugin;
+  component.plugins = plugins;
+  component.install = (app: App) => {
+    if (component.name) {
+      app.component(component.name, component);
+    }
+  };
+
+  return component;
 };

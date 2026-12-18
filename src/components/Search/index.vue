@@ -1,5 +1,5 @@
 <template>
-  <div class="a-map__search" :style="props.position">
+  <div class="a-map__search" :style="position">
     <input
       :id="id"
       class="a-map__search-input"
@@ -23,7 +23,7 @@ export default defineComponent({
       default: () => ({ top: '40px', left: '90px' }),
     },
   },
-  setup(props) {
+  setup() {
     const id = `a-map__search${uuid()}`;
     const { AMap, map } = useInjectMap();
     let autoComplete;
@@ -51,7 +51,7 @@ export default defineComponent({
       map.remove(placeSearch);
     });
 
-    return { props, id };
+    return { id };
   },
 });
 </script>

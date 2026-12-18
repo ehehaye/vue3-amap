@@ -35,20 +35,20 @@ export default defineComponent({
   setup(props) {
     const { AMap, map } = useInjectMap();
 
-    const position: ComputedRef<AMap.LngLat> = computed(() => {
+    const position: ComputedRef<AMap.Vector2> = computed(() => {
+      if (props.position?.length) {
+        return props.position;
+      }
+
       const { lng, lat } = map.getCenter();
-      return new AMap.LngLat(
-        ...((props.position?.length
-          ? props.position
-          : [lng, lat]) as AMap.Vector2),
-      );
+      return [lng, lat];
     });
 
     const optionsRef = computed(() => {
       const { autoFitView, ...rest } = props;
       return {
-        position: position.value,
         ...rest,
+        position: position.value,
       };
     });
 
