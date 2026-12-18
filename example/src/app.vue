@@ -1,6 +1,6 @@
 <template>
   <Suspense>
-    <a-config-provider :locale="zhCN">
+    <a-config-provider :locale="zhCN" :theme="themeConfig">
       <a-spin :spinning="globalLoading" class="global-loading">
         <div class="vw-100 vh-100">
           <router-view />
@@ -14,6 +14,7 @@
 import zhCN from 'ant-design-vue/es/locale/zh_CN';
 import { Spin } from 'ant-design-vue';
 import { globalLoading } from '@/utils/share';
+import { themeConfig } from '@/composables/theme';
 import { h } from 'vue';
 
 Spin.setDefaultIndicator({

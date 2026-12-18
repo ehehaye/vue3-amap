@@ -5,7 +5,7 @@
     class="auto-complete"
     :options="options"
     placeholder="输入地名进行搜索"
-    :style="position"
+    :style="inputStyle"
     :status="status"
     @search="onSearch"
     @select="onSelect"
@@ -37,17 +37,29 @@
 
 <script setup lang="ts">
 import { assistantService } from '@/services';
-import { ref } from 'vue';
+import { computed, ref } from 'vue';
 import { Tip } from '@/model/inputtips';
 import { debounce } from '@rthx/utils';
+import { isMobile } from '@/composables/breakpoints';
 
 defineOptions({ name: 'AutoComplete' });
-defineProps({
+const props = defineProps({
   position: {
     type: Object,
     default: () => ({ top: '40px', left: '90px' }),
   },
 });
+
+const inputStyle = computed(() =>
+  isMobile.value
+    ? {
+        ...props.position,
+        top: '8px',
+        left: '8px',
+        width: 'calc(100% - 16px)',
+      }
+    : props.position,
+);
 
 const selectedPos = ref<AMap.Vector2>(null);
 const options = ref<(Tip & { value: string })[]>([]);

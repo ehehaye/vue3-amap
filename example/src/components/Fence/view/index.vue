@@ -1,6 +1,6 @@
 <template>
   <div class="w-100 h-100">
-    <a-map-map>
+    <a-map-map :map-style="isDark ? 'dark' : 'normal'">
       <slot />
       <a-map-fit-view />
       <a-map-vector
@@ -15,6 +15,7 @@
 <script setup lang="ts">
 import type { PropType } from 'vue';
 import { Fence } from '@/model/fence';
+import { isDark } from '@/composables/theme';
 
 defineOptions({
   name: 'FenceView',

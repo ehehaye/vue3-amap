@@ -30,7 +30,7 @@
         />
       </a-form-item>
 
-      <a-flex>
+      <a-flex wrap>
         <a-form-item label="类型" name="type">
           <a-select v-model:value="config.type" disabled>
             <a-select-option :value="'polygon'"> 多边形 </a-select-option>
@@ -72,7 +72,7 @@
     </a-form>
 
     <a-flex :flex="1">
-      <a-map-map>
+      <a-map-map :map-style="isDark ? 'dark' : 'normal'">
         <a-map-fit-view />
         <!-- JS SDK 调用，日限额较低 -->
         <!-- <a-map-search /> -->
@@ -99,6 +99,7 @@ import { ComponentExposed } from 'vue-component-type-helpers';
 import AutoComplete from '@/components/AutoComplete/index.vue';
 import { RouteEnum } from '@/router/enum';
 import { Fence } from '@/model/fence';
+import { isDark } from '@/composables/theme';
 
 const props = defineProps({
   type: {
@@ -198,10 +199,29 @@ const rules = {
     height: 32px;
   }
 
-  @media (max-width: 575px) {
-    .ant-form-item-label,
+  @media (max-width: 767px) {
+    margin: 0 8px 8px;
+
+    > .ant-form-item {
+      width: 100%;
+      margin-bottom: 12px !important;
+    }
+
+    .input {
+      width: 100%;
+    }
+
+    .ant-form-item-label {
+      flex: none;
+    }
+
     .ant-form-item-control {
-      flex: none !important;
+      flex: 1;
+      min-width: 0;
+    }
+
+    .ant-select {
+      width: 100%;
     }
   }
 }

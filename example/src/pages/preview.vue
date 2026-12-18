@@ -115,5 +115,27 @@ onBeforeMount(async () => {
     text-align: center;
     margin: 8px;
   }
+
+  @media (max-width: 767px) {
+    .card {
+      top: auto;
+      right: 12px;
+      bottom: 12px;
+      left: 12px;
+      width: auto;
+      max-height: 45vh;
+      overflow: auto;
+    }
+
+    .ant-checkbox-group {
+      max-height: 120px;
+    }
+
+    // 手机上无需再扫码预览，隐藏二维码节省空间
+    .ant-qrcode,
+    .sign-in {
+      display: none;
+    }
+  }
 }
 </style>

@@ -5,12 +5,30 @@
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
     <link rel="icon" href="favicon.ico" />
     <title>高德地图 - 电子围栏示例</title>
+    <script>
+      // 首屏渲染前恢复主题，避免深色模式闪白
+      (function () {
+        try {
+          var stored = localStorage.getItem('vue3-amap-theme');
+          var dark =
+            stored === 'dark' ||
+            ((!stored || stored === 'auto') &&
+              window.matchMedia('(prefers-color-scheme: dark)').matches);
+          document.documentElement.dataset.theme = dark ? 'dark' : 'light';
+        } catch (e) {}
+      })();
+    </script>
   </head>
   <body>
     <style>
       html,
       body {
         margin: 0;
+        background: #fff;
+      }
+      html[data-theme='dark'],
+      html[data-theme='dark'] body {
+        background: #000;
       }
       .loader-wrap {
         display: flex;
@@ -30,10 +48,10 @@
         position: absolute;
         inset: 0;
         border-radius: 50%;
-        background: #1677ffbf;
+        background: #8b5cf6bf;
       }
       .loader::before {
-        box-shadow: -25px 0 #1677ffbf;
+        box-shadow: -25px 0 #8b5cf6bf;
         animation: l8-1 1s infinite linear;
       }
       .loader::after {

@@ -1,6 +1,6 @@
 <template>
   <div>
-    <a-space :size="8">
+    <a-space :size="8" wrap>
       <a-dropdown>
         <template #overlay>
           <a-menu @click="handleAdd">
@@ -43,6 +43,7 @@
     <a-table
       bordered
       row-key="gfid"
+      :size="isMobile ? 'small' : 'large'"
       :columns
       :data-source="state.dataSource"
       :row-selection="{
@@ -50,26 +51,29 @@
         onChange: onSelectChange,
       }"
       :pagination="false"
-      :scroll="{ y: 'calc(100vh - 300px)' }"
+      :expanded-row-render="isMobile ? mobileExpandRender : undefined"
+      :scroll="tableScroll"
     />
   </div>
 </template>
 
 <script setup lang="ts">
 import { geoFenceService } from '@/services';
-import { reactive, ref, onActivated, onBeforeMount, computed } from 'vue';
+import { h, reactive, onActivated, onBeforeMount, computed } from 'vue';
+import { useWindowSize } from '@vueuse/core';
 import { useRouter, useRoute } from 'vue-router';
 import { DownOutlined } from '@ant-design/icons-vue';
 import dayjs from 'dayjs';
 import { RouteEnum } from '@/router/enum';
 import { Fence } from '@/model/fence';
+import { isMobile } from '@/composables/breakpoints';
 
 defineOptions({ name: 'Manage' });
 
 const router = useRouter();
 const route = useRoute();
 
-const columns = ref([
+const allColumns = [
   {
     title: '名称',
     dataIndex: 'name',
@@ -98,7 +102,43 @@ const columns = ref([
     width: 200,
     customRender: ({ text }) => dayjs(text).format('YYYY-MM-DD HH:mm:ss'),
   },
-]);
+];
+
+// 小屏仅保留名称与类型，其余信息通过展开行查看
+const columns = computed(() =>
+  isMobile.value
+    ? allColumns
+        .filter(
+          ({ dataIndex }) =>
+            !['desc', 'createtime', 'modifytime'].includes(dataIndex),
+        )
+        .map((column) =>
+          column.dataIndex === 'name' ? { ...column, width: 180 } : column,
+        )
+    : allColumns,
+);
+
+// 小屏通过展开行查看被隐藏的描述与时间信息
+const mobileExpandRender = (record: Fence) =>
+  h('div', { class: 'fence-summary' }, [
+    h('div', [
+      h('span', { class: 'fence-summary__label' }, '描述：'),
+      record.desc || '—',
+    ]),
+    h('div', [
+      h('span', { class: 'fence-summary__label' }, '创建时间：'),
+      dayjs(record.createtime).format('YYYY-MM-DD HH:mm:ss'),
+    ]),
+    h('div', [
+      h('span', { class: 'fence-summary__label' }, '更新时间：'),
+      dayjs(record.modifytime).format('YYYY-MM-DD HH:mm:ss'),
+    ]),
+  ]);
+
+const { height: viewportHeight } = useWindowSize();
+const tableScroll = computed(() => ({
+  y: `${Math.max(viewportHeight.value - (isMobile.value ? 320 : 300), 200)}px`,
+}));
 
 const state = reactive({
   dataSource: [] as Fence[],
@@ -165,4 +205,14 @@ onActivated(() => {
 });
 </script>
 
-<style lang="less"></style>
+<style lang="less">
+.fence-summary {
+  padding: 4px 0;
+  font-size: 13px;
+  line-height: 1.8;
+
+  &__label {
+    opacity: 0.45;
+  }
+}
+</style>
