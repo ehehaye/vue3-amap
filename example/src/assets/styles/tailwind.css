@@ -1,0 +1,19 @@
+/**
+ * Tailwind 只在示例应用中使用。
+ * 为不影响 Ant Design Vue 的默认外观，这里不引入 preflight（全局重置），
+ * 仅引入主题变量与工具类。
+ */
+@layer theme, base, components, utilities;
+
+@import 'tailwindcss/theme.css' layer(theme);
+@import 'tailwindcss/utilities.css' layer(utilities) source(none);
+
+/* 只扫描示例应用源码 */
+@source '../../';
+
+/* 把应用主题变量映射成工具类：bg-app-bg、bg-app-panel、text-primary 等 */
+@theme {
+  --color-app-bg: var(--app-bg);
+  --color-app-panel: var(--app-panel-bg);
+  --color-primary: var(--app-primary);
+}

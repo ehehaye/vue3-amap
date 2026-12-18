@@ -1,6 +1,7 @@
 import { resolve } from 'path';
 import { mergeConfig, loadEnv, defineConfig } from 'vite';
 import basicSsl from '@vitejs/plugin-basic-ssl';
+import tailwindcss from '@tailwindcss/vite';
 import viteCompression from 'vite-plugin-compression';
 import Components from 'unplugin-vue-components/vite';
 import { AntDesignVueResolver } from 'unplugin-vue-components/resolvers';
@@ -13,6 +14,8 @@ export default defineConfig(({ mode, command }) => {
     commonConfig,
     {
       plugins: [
+        // Tailwind 仅用于示例应用，不能加到根目录的 commonConfig
+        tailwindcss(),
         ...(command === 'serve' ? [basicSsl()] : []),
         Components({
           dts: true,

@@ -1,11 +1,18 @@
-import { createApp } from 'vue';
+import { createApp, h } from 'vue';
 import Vue3AMap from '@rthx/vue3-amap';
-import { message } from 'ant-design-vue';
+import { message, Spin } from 'ant-design-vue';
 import App from './app.vue';
 import router from './router';
+import './assets/styles/tailwind.css';
 import './assets/styles/main.less';
 
-if (import.meta.env.MODE === 'development') {
+Spin.setDefaultIndicator({
+  indicator: h('div', { class: 'loader-wrap' }, [
+    h('div', { class: 'loader' }),
+  ]),
+});
+
+if (import.meta.env.DEV) {
   import('../mock');
 }
 

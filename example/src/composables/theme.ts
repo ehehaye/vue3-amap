@@ -2,6 +2,9 @@ import { computed } from 'vue';
 import { theme } from 'ant-design-vue';
 import { useDark } from '@vueuse/core';
 
+/** 主色，与 index.html 首屏样式、main.less 的 --app-primary 保持一致 */
+export const PRIMARY_COLOR = '#8b5cf6';
+
 /**
  * 深色模式开关
  * - 默认跟随系统（自动适配）
@@ -19,6 +22,6 @@ export const isDark = useDark({
 export const themeConfig = computed(() => ({
   algorithm: isDark.value ? theme.darkAlgorithm : theme.defaultAlgorithm,
   token: {
-    colorPrimary: '#8b5cf6',
+    colorPrimary: PRIMARY_COLOR,
   },
 }));
