@@ -17,9 +17,12 @@
 | `pnpm build:example` | 构建示例站点，生产模式生成 `.gz` 与 `.br` |
 | `pnpm build:package` | 构建组件库（`dist`、`es`、类型声明） |
 | `pnpm lint` / `pnpm lint:fix` | 代码检查 / 自动修复 |
-| `pnpm release` | lint、构建并执行 release-it 发布 |
+| `pnpm test` / `pnpm test:watch` | 运行 / 监听 Vitest 单元测试 |
+| `pnpm release` | lint、测试、构建并执行 release-it 发布 |
 
-> `pnpm test` 目前仍是占位命令，尚未接入测试框架。
+> 测试文件位于 `tests/unit`；纯工具/组合式逻辑使用 Node 环境，组件测试使用 jsdom + `@vue/test-utils`。组件测试通过 `useProvideMap` 注入 mock 地图，`AMapMap` 测试 mock `@amap/amap-jsapi-loader`，不依赖真实高德 Key 或网络。
+
+> `pnpm build:package` 分三步：`vite build` 输出 `dist` / `es` 的 JS，`vue-tsc -p tsconfig.build.json` 生成 `es` 下的声明文件，`scripts/patch-dts.mjs` 把声明里的 `~` 别名改写为相对路径并补上 AMap 全局类型引用。不要再引入 `vite-plugin-dts`：组件目录同时存在 `index.ts` 与 `index.vue`，两者的声明会写到同一路径，导致文件被并发覆盖损坏。
 
 ## 架构与约定
 
@@ -49,11 +52,36 @@
 - 移动端断点为 `<768px`；管理页在移动端仅保留名称、类型列，其余信息通过展开行展示。
 - 新手教程仅在管理页首次进入时自动展示，存储 key 带版本号；手动查看后本会话不再自动弹出。
 
+### 示例应用数据层
+
+- `example/src/api/` 存放接口函数：`request.ts` 提供 axios 实例与 `http.get/post`，负责 baseURL、拦截器、全局 loading 与业务信封（`errmsg`）拆解；`fence.ts`、`assistant.ts` 只关心端点、表单序列化与响应映射。
+- 接口一律导出普通函数（如 `listFences`、`addFence`、`fetchInputTips`），不写单例 Service 类；新增接口按领域拆分文件，并在 `api/index.ts` 汇总导出。
+- `example/src/composables/` 按领域聚合 hook：`useFence.ts` 内提供 `useFenceList`（列表 + `refresh`）、`useFenceDetail`（详情加载）、`useFenceActions`（新增/更新/删除）、`useFenceCheck`（坐标是否在围栏内）；`useInputTips.ts` 负责输入提示。hook 统一暴露 `loading` / `error` 等状态。
+- 页面与组件只调用 composables，不直接调用 `api/` 里的请求函数（类型导入除外）；新增接口时优先并入对应领域的 hook 文件，领域独立再新建文件。
+- `example/mock/` 的 axios-mock-adapter 挂载在 `httpClient` 上，改动请求实例时需同步。
+
+### 示例应用样式
+
+- 示例应用的样式统一使用 Tailwind 工具类；`tailwindcss` 与 `@tailwindcss/vite` 只是 devDependencies，插件只能加在 `example/vite.config.ts`，不能进根 `vite.config.ts` 的 `commonConfig`，避免影响组件库构建。
+- `example/src/assets/styles/tailwind.css` 不引入 preflight，只引入 theme 与 utilities 层；`--app-bg`、`--app-panel-bg`、`--app-primary` 通过 `@theme` 映射为 `bg-app-bg`、`bg-app-panel`、`text-primary` 等工具类。
+- Ant Design Vue 的样式由 css-in-js 运行时后插入，覆盖组件根节点上的属性时需要 important 修饰（如 `bg-app-panel!`、`p-0!`）；组件内部结构（如 `.ant-form-item-label`、复选框选项）无法通过类名命中时，保留少量 Less 深层选择器。
+- `main.less` 只保留主题变量、`html` / `body` / `#app` 基础样式与 `.transition-fade` 等无法用工具类表达的规则。
+
+### 示例应用 Vue 规范
+
+- 统一使用 `<script setup lang="ts">`，不使用 Options API。
+- Props / Emits 使用类型声明（`defineProps<...>()`、`defineEmits<...>()`），默认值使用 `withDefaults`；类型导入统一使用 `import type`。
+- 初始数据请求放在 `onMounted`；模板中不写赋值表达式，事件统一交给 `handleXxx` 处理。
+- 坐标统一使用 `[number, number]`，可能为空时显式声明 `| null`。
+- 表格列、行选择、菜单事件复用 Ant Design Vue 的 `TableProps` / `MenuProps` 类型，避免隐式 `any`。
+- 页面状态优先使用 `ref` / `computed`，避免用 `reactive` 大对象 + `Object.assign` 承载零散状态。
+
 ## 验证清单
 
 提交前至少执行：
 
 ```sh
+pnpm test
 pnpm lint
 pnpm build:package
 pnpm build:example

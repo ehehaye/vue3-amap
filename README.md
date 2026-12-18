@@ -1,8 +1,22 @@
-# @rthx/vue3-amap
+<h1 align="center">@rthx/vue3-amap</h1>
 
-基于 vue3 封装的高德地图组件集合，并搭配猎鹰轨迹服务实现简易的电子围栏与企业签到 demo
+<p align="center">
+  基于 Vue 3 封装的高德地图组件集合，搭配猎鹰轨迹服务实现简易的电子围栏与企业签到 Demo
+</p>
 
-![围栏预览](docs/images/preview.png)
+<p align="center">
+  <a href="https://www.npmjs.com/package/@rthx/vue3-amap"><img src="https://img.shields.io/npm/v/@rthx/vue3-amap?color=8b5cf6&label=npm" alt="npm version" /></a>
+  <a href="https://www.npmjs.com/package/@rthx/vue3-amap"><img src="https://img.shields.io/npm/dm/@rthx/vue3-amap?color=8b5cf6&label=downloads" alt="npm downloads" /></a>
+  <img src="https://img.shields.io/badge/Vue-3-42b883" alt="Vue 3" />
+  <img src="https://img.shields.io/badge/TypeScript-5-3178c6" alt="TypeScript" />
+  <a href="https://github.com/ehehaye/vue3-amap/blob/main/LICENSE"><img src="https://img.shields.io/npm/l/@rthx/vue3-amap?color=8b5cf6" alt="license" /></a>
+</p>
+
+## Preview
+
+<p align="center">
+  <img src="docs/images/preview.png" alt="围栏预览" width="100%" />
+</p>
 
 <p align="center">
   <img src="docs/images/manage.png" alt="围栏管理" width="49%" />
@@ -10,7 +24,7 @@
 </p>
 
 <p align="center">
-  <img src="docs/images/sign-in.png" alt="移动端扫码签到" width="300" />
+  <img src="docs/images/sign-in.png" alt="移动端扫码签到" width="240" />
 </p>
 
 ## Features
@@ -156,21 +170,23 @@ console.log(MAP_STYLES);
 
 | 变量 | 浅色默认值 | 深色默认值 | 说明 |
 | --- | --- | --- | --- |
-| `--a-map-control-bg` | `#fff` | `#1f1f1f` | 控件背景色 |
-| `--a-map-control-bg-hover` | `#f0f0f0` | `#2b2b2b` | 控件悬停背景色 |
-| `--a-map-control-color` | `#000000d9` | `#ffffffd9` | 控件文字与图标颜色 |
-| `--a-map-control-color-hover` | `#40a9ff` | `#69b1ff` | 控件悬停文字颜色 |
-| `--a-map-control-border` | `#d9d9d9` | `#424242` | 控件边框颜色 |
-| `--a-map-control-border-hover` | `#40a9ff` | `#69b1ff` | 控件悬停边框颜色 |
-| `--a-map-control-divider` | `#eee` | `#303030` | 控件分隔线颜色 |
+| `--a-map-control-bg` | ![#fff](https://img.shields.io/badge/-ffffff-ffffff?style=flat-square) `#fff` | ![#1f1f1f](https://img.shields.io/badge/-1f1f1f-1f1f1f?style=flat-square) `#1f1f1f` | 控件背景色 |
+| `--a-map-control-bg-hover` | ![#f0f0f0](https://img.shields.io/badge/-f0f0f0-f0f0f0?style=flat-square) `#f0f0f0` | ![#2b2b2b](https://img.shields.io/badge/-2b2b2b-2b2b2b?style=flat-square) `#2b2b2b` | 控件悬停背景色 |
+| `--a-map-control-color` | ![#000](https://img.shields.io/badge/-000000-000000?style=flat-square) `#000000d9` | ![#fff](https://img.shields.io/badge/-ffffff-ffffff?style=flat-square) `#ffffffd9` | 控件文字与图标颜色 |
+| `--a-map-control-color-hover` | ![#40a9ff](https://img.shields.io/badge/-40a9ff-40a9ff?style=flat-square) `#40a9ff` | ![#69b1ff](https://img.shields.io/badge/-69b1ff-69b1ff?style=flat-square) `#69b1ff` | 控件悬停文字颜色 |
+| `--a-map-control-border` | ![#d9d9d9](https://img.shields.io/badge/-d9d9d9-d9d9d9?style=flat-square) `#d9d9d9` | ![#424242](https://img.shields.io/badge/-424242-424242?style=flat-square) `#424242` | 控件边框颜色 |
+| `--a-map-control-border-hover` | ![#40a9ff](https://img.shields.io/badge/-40a9ff-40a9ff?style=flat-square) `#40a9ff` | ![#69b1ff](https://img.shields.io/badge/-69b1ff-69b1ff?style=flat-square) `#69b1ff` | 控件悬停边框颜色 |
+| `--a-map-control-divider` | ![#eee](https://img.shields.io/badge/-eeeeee-eeeeee?style=flat-square) `#eee` | ![#303030](https://img.shields.io/badge/-303030-303030?style=flat-square) `#303030` | 控件分隔线颜色 |
 | `--a-map-control-shadow` | `0 2px 8px #0000001f` | `0 2px 8px #00000080` | 控件阴影 |
-| `--a-map-panel-bg` | `#fff` | `#1f1f1f` | 信息窗体、菜单、输入提示背景色 |
-| `--a-map-panel-color` | `#000000d9` | `#ffffffd9` | 信息窗体、菜单文字颜色 |
-| `--a-map-panel-hover` | `#f5f5f5` | `#2b2b2b` | 信息窗体、菜单悬停背景色 |
-| `--a-map-text-secondary` | `#c1c1c1` | `#8c8c8c` | 次级文字颜色 |
-| `--a-map-scale-bg` | `hsla(0, 0%, 100%, 0.5)` | `rgba(0, 0, 0, 0.35)` | 比例尺背景色 |
-| `--a-map-scale-color` | `#333` | `#ffffffd9` | 比例尺文字与刻度颜色 |
+| `--a-map-panel-bg` | ![#fff](https://img.shields.io/badge/-ffffff-ffffff?style=flat-square) `#fff` | ![#1f1f1f](https://img.shields.io/badge/-1f1f1f-1f1f1f?style=flat-square) `#1f1f1f` | 信息窗体、菜单、输入提示背景色 |
+| `--a-map-panel-color` | ![#000](https://img.shields.io/badge/-000000-000000?style=flat-square) `#000000d9` | ![#fff](https://img.shields.io/badge/-ffffff-ffffff?style=flat-square) `#ffffffd9` | 信息窗体、菜单文字颜色 |
+| `--a-map-panel-hover` | ![#f5f5f5](https://img.shields.io/badge/-f5f5f5-f5f5f5?style=flat-square) `#f5f5f5` | ![#2b2b2b](https://img.shields.io/badge/-2b2b2b-2b2b2b?style=flat-square) `#2b2b2b` | 信息窗体、菜单悬停背景色 |
+| `--a-map-text-secondary` | ![#c1c1c1](https://img.shields.io/badge/-c1c1c1-c1c1c1?style=flat-square) `#c1c1c1` | ![#8c8c8c](https://img.shields.io/badge/-8c8c8c-8c8c8c?style=flat-square) `#8c8c8c` | 次级文字颜色 |
+| `--a-map-scale-bg` | ![#fff](https://img.shields.io/badge/-ffffff-ffffff?style=flat-square) `hsla(0, 0%, 100%, 0.5)` | ![#000](https://img.shields.io/badge/-000000-000000?style=flat-square) `rgba(0, 0, 0, 0.35)` | 比例尺背景色 |
+| `--a-map-scale-color` | ![#333](https://img.shields.io/badge/-333333-333333?style=flat-square) `#333` | ![#fff](https://img.shields.io/badge/-ffffff-ffffff?style=flat-square) `#ffffffd9` | 比例尺文字与刻度颜色 |
 | `--a-map-controlbar-filter` | `none` | `invert(1) hue-rotate(180deg)` | 方向盘精灵图滤镜 |
+
+> 色块由徽章图片渲染（Markdown 渲染器会过滤内联 `style`，无法直接用 HTML 上色），仅作视觉参考；带透明度的值按不透明底色显示，精确取值以代码文本为准。
 
 按宿主主题覆盖示例：
 
