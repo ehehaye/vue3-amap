@@ -6,14 +6,14 @@ import Components from 'unplugin-vue-components/vite';
 import { AntDesignVueResolver } from 'unplugin-vue-components/resolvers';
 import { commonConfig } from '../vite.config';
 
-export default defineConfig(({ mode }) => {
+export default defineConfig(({ mode, command }) => {
   process.env = { ...process.env, ...loadEnv(mode, process.cwd()) };
 
   return mergeConfig(
     commonConfig,
     {
       plugins: [
-        basicSsl(),
+        ...(command === 'serve' ? [basicSsl()] : []),
         Components({
           dts: true,
           resolvers: [
@@ -22,7 +22,15 @@ export default defineConfig(({ mode }) => {
             }),
           ],
         }),
-        ...(mode === 'production' ? [viteCompression()] : []),
+        ...(mode === 'production'
+          ? [
+              viteCompression({ ext: '.gz' }),
+              viteCompression({
+                ext: '.br',
+                algorithm: 'brotliCompress',
+              }),
+            ]
+          : []),
       ],
       resolve: {
         alias: {
