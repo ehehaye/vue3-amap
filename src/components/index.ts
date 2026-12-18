@@ -21,3 +21,6 @@ export {
   AMapToolbar,
   AMapVector,
 };
+
+export { MAP_STYLES } from './Map/map-style';
+export type { MapStyle } from './Map/map-style';

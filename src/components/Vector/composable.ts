@@ -28,8 +28,16 @@ export default function use(type: string) {
     }
   };
 
+  const handleDraw = ({ obj }) => {
+    vectorRef.value = obj;
+    map.setFitView();
+    stopDraw();
+    startAdjust();
+  };
+
   const stopDraw = (ifClear = false) => {
     if (drawerRef.value) {
+      drawerRef.value.off('draw', handleDraw);
       drawerRef.value.close(ifClear);
       drawerRef.value = null;
     }
@@ -38,13 +46,7 @@ export default function use(type: string) {
   const startDraw = () => {
     drawerRef.value = new AMap.MouseTool(map);
     drawerRef.value[typeRef.value](DEFAULT_DRAW_STYLE);
-
-    drawerRef.value.on('draw', ({ obj }) => {
-      vectorRef.value = obj;
-      map.setFitView();
-      stopDraw();
-      startAdjust();
-    });
+    drawerRef.value.on('draw', handleDraw);
   };
 
   const start = () => {
@@ -83,11 +85,10 @@ export default function use(type: string) {
   };
 
   onBeforeUnmount(() => {
-    if (drawerRef.value) {
-      map.remove(drawerRef.value);
-    }
+    stop();
     if (vectorRef.value) {
       map.remove(vectorRef.value);
+      vectorRef.value = null;
     }
     map.setFitView();
   });
