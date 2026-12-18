@@ -15,41 +15,30 @@
       </a-dropdown>
 
       <a-popconfirm title="是否确定删除选中围栏？" @confirm="handleDelete">
-        <a-button danger :disabled="!state.selectedRowKeys.length">
-          删除{{
-            state.selectedRowKeys.length
-              ? `(x${state.selectedRowKeys.length})`
-              : ''
-          }}
+        <a-button danger :disabled="!selectedRowKeys.length" :loading="loading">
+          删除{{ selectedRowKeys.length ? `(x${selectedRowKeys.length})` : '' }}
         </a-button>
       </a-popconfirm>
 
-      <a-button
-        :disabled="state.selectedRowKeys.length !== 1"
-        @click="handleEdit"
-      >
+      <a-button :disabled="selectedRowKeys.length !== 1" @click="handleEdit">
         编辑
       </a-button>
 
-      <a-button :disabled="!state.dataSource.length" @click="handlePreview">
+      <a-button :disabled="!dataSource.length" @click="handlePreview">
         预览 {{ countOfPreview ? `(x${countOfPreview})` : '' }}
       </a-button>
 
       <a-button @click="handleSearch"> 刷新 </a-button>
     </a-space>
 
-    <br /><br />
-
     <a-table
       bordered
+      class="mt-8!"
       row-key="gfid"
       :size="isMobile ? 'small' : 'large'"
       :columns="columns"
-      :data-source="state.dataSource"
-      :row-selection="{
-        selectedRowKeys: state.selectedRowKeys,
-        onChange: onSelectChange,
-      }"
+      :data-source="dataSource"
+      :row-selection="rowSelection"
       :pagination="false"
       :expanded-row-render="isMobile ? mobileExpandRender : undefined"
       :scroll="tableScroll"
@@ -58,22 +47,34 @@
 </template>
 
 <script setup lang="ts">
-import { geoFenceService } from '@/services';
-import { h, reactive, onActivated, onBeforeMount, computed } from 'vue';
+import { computed, h, onActivated, onMounted, ref } from 'vue';
 import { useWindowSize } from '@vueuse/core';
-import { useRouter, useRoute } from 'vue-router';
+import { useRoute, useRouter } from 'vue-router';
 import { DownOutlined } from '@ant-design/icons-vue';
 import dayjs from 'dayjs';
+import type { MenuProps, TableProps } from 'ant-design-vue';
+import { useFenceActions, useFenceList } from '@/composables/useFence';
+import type { Fence } from '@/model/fence';
 import { RouteEnum } from '@/router/enum';
-import { Fence } from '@/model/fence';
 import { isMobile } from '@/composables/breakpoints';
 
 defineOptions({ name: 'Manage' });
 
+type TableColumn = NonNullable<TableProps<Fence>['columns']>[number];
+type RowSelection = Exclude<
+  TableProps<Fence>['rowSelection'],
+  false | undefined
+>;
+
 const router = useRouter();
 const route = useRoute();
 
-const allColumns = [
+const { fences: dataSource, refresh } = useFenceList();
+const { loading, remove } = useFenceActions();
+const selectedRows = ref<Fence[]>([]);
+const selectedRowKeys = ref<number[]>([]);
+
+const allColumns: TableColumn[] = [
   {
     title: '名称',
     dataIndex: 'name',
@@ -105,66 +106,64 @@ const allColumns = [
 ];
 
 // 小屏仅保留名称与类型，其余信息通过展开行查看
-const columns = computed(() =>
+const hiddenColumns = new Set(['desc', 'createtime', 'modifytime']);
+
+const columns = computed<TableColumn[]>(() =>
   isMobile.value
     ? allColumns
         .filter(
-          ({ dataIndex }) =>
-            !['desc', 'createtime', 'modifytime'].includes(dataIndex),
+          (column) =>
+            !('dataIndex' in column) ||
+            !hiddenColumns.has(String(column.dataIndex)),
         )
         .map((column) =>
-          column.dataIndex === 'name' ? { ...column, width: 180 } : column,
+          'dataIndex' in column && column.dataIndex === 'name'
+            ? { ...column, width: 180 }
+            : column,
         )
     : allColumns,
 );
 
 // 小屏通过展开行查看被隐藏的描述与时间信息
-const mobileExpandRender = (record: Fence) =>
-  h('div', { class: 'fence-summary' }, [
+const mobileExpandRender: TableProps<Fence>['expandedRowRender'] = ({
+  record,
+}) =>
+  h('div', { class: 'py-1 text-[13px] leading-[1.8]' }, [
     h('div', [
-      h('span', { class: 'fence-summary__label' }, '描述：'),
+      h('span', { class: 'opacity-45' }, '描述：'),
       record.desc || '—',
     ]),
     h('div', [
-      h('span', { class: 'fence-summary__label' }, '创建时间：'),
+      h('span', { class: 'opacity-45' }, '创建时间：'),
       dayjs(record.createtime).format('YYYY-MM-DD HH:mm:ss'),
     ]),
     h('div', [
-      h('span', { class: 'fence-summary__label' }, '更新时间：'),
+      h('span', { class: 'opacity-45' }, '更新时间：'),
       dayjs(record.modifytime).format('YYYY-MM-DD HH:mm:ss'),
     ]),
   ]);
 
 const { height: viewportHeight } = useWindowSize();
-const tableScroll = computed(() => ({
+const tableScroll = computed<TableProps<Fence>['scroll']>(() => ({
   y: `${Math.max(viewportHeight.value - (isMobile.value ? 320 : 300), 200)}px`,
 }));
 
-const state = reactive({
-  dataSource: [] as Fence[],
-  selectedRows: [] as Fence[],
-  selectedRowKeys: [] as Fence['gfid'][],
-});
-
 const countOfPreview = computed(
-  () => state.selectedRowKeys.length || state.dataSource.length,
+  () => selectedRowKeys.value.length || dataSource.value.length,
 );
 
 const handleSearch = async () => {
-  const { results } = await geoFenceService.list();
-  Object.assign(state, {
-    dataSource: results,
-    selectedRowKeys: [],
-    selectedRows: [],
-  });
+  await refresh();
+  selectedRowKeys.value = [];
+  selectedRows.value = [];
 };
 
 const handleDelete = async () => {
-  await geoFenceService.delete(state.selectedRowKeys);
+  await remove(selectedRowKeys.value);
   await handleSearch();
 };
 
-const handleAdd = ({ key }) => {
+const handleAdd: MenuProps['onClick'] = ({ key }) => {
   router.push({
     path: RouteEnum.FENCE_ADD,
     query: { type: key },
@@ -172,10 +171,12 @@ const handleAdd = ({ key }) => {
 };
 
 const handleEdit = () => {
-  const [{ gfid, type }] = state.selectedRows;
+  const [row] = selectedRows.value;
+  if (!row) return;
+
   router.push({
     path: RouteEnum.FENCE_EDIT,
-    query: { gfid, type },
+    query: { gfid: row.gfid, type: row.type },
   });
 };
 
@@ -183,36 +184,27 @@ const handlePreview = () => {
   router.push({
     path: RouteEnum.PREVIEW,
     query: {
-      gfids: state.selectedRowKeys,
+      gfids: selectedRowKeys.value,
     },
   });
 };
 
-const onSelectChange = (selectedRowKeys, selectedRows) => {
-  state.selectedRowKeys = selectedRowKeys;
-  state.selectedRows = selectedRows;
+const handleSelectChange: RowSelection['onChange'] = (keys, rows) => {
+  selectedRowKeys.value = keys.map(Number);
+  selectedRows.value = rows;
 };
 
-onBeforeMount(() => {
-  handleSearch();
-});
+const rowSelection = computed<RowSelection>(() => ({
+  selectedRowKeys: selectedRowKeys.value,
+  onChange: handleSelectChange,
+}));
 
-onActivated(() => {
+onMounted(handleSearch);
+
+onActivated(async () => {
   if (route.meta.refresh) {
-    handleSearch();
+    await handleSearch();
     route.meta.refresh = false;
   }
 });
 </script>
-
-<style lang="less">
-.fence-summary {
-  padding: 4px 0;
-  font-size: 13px;
-  line-height: 1.8;
-
-  &__label {
-    opacity: 0.45;
-  }
-}
-</style>

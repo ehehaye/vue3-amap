@@ -1,4 +1,4 @@
-export interface Fence {
+export type Fence = {
   gfid?: number;
   name: string;
   desc: string;
@@ -6,7 +6,7 @@ export interface Fence {
   type: string;
   createtime?: number;
   modifytime?: number;
-}
+};
 
 export interface Status {
   gfid: number;

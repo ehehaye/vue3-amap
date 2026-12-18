@@ -1,6 +1,7 @@
 :root {
   --app-bg: #f5f5f5;
   --app-panel-bg: #fff;
+  --app-primary: #8b5cf6;
 }
 
 html[data-theme='dark'] {
@@ -22,36 +23,7 @@ body {
   height: 100vh;
 }
 
-.w-100 {
-  width: 100%;
-}
-
-.h-100 {
-  height: 100%;
-}
-
-.vh-100 {
-  height: 100vh;
-}
-
-.vw-100 {
-  width: 100vw;
-}
-
-.overflow-hidden {
-  overflow: hidden;
-}
-
-.ellipsis {
-  white-space: nowrap;
-  overflow: hidden;
-  text-overflow: ellipsis;
-}
-
-.ml-8 {
-  margin-left: 8px;
-}
-
+/* Vue transition 的类名由运行时动态添加，只能用全局样式声明 */
 .transition-fade {
   &-enter-active,
   &-leave-active {

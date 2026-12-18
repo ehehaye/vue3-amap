@@ -1,39 +1,43 @@
 <template>
-  <div class="w-100 h-100 preview">
+  <div class="preview relative h-full w-full">
     <fence-view :fences="checkedFences" />
-    <a-card v-show="fences.length" class="card">
+    <a-card
+      v-show="fences.length"
+      class="absolute! right-5 top-5 z-[1] w-[230px] max-md:inset-x-3 max-md:bottom-3 max-md:top-auto max-md:max-h-[45vh] max-md:w-auto max-md:overflow-auto"
+    >
       <a-checkbox-group v-model:value="checkedGfids" :options="options" />
-      <a-divider />
+      <a-divider class="my-[18px]!" />
       <div>
-        <a-qrcode :value="scanUrl" :size="180" />
-        <p class="sign-in">在手机上预览 & 签到</p>
+        <a-qrcode :value="scanUrl" :size="180" class="max-md:hidden!" />
+        <p class="m-2 text-center max-md:hidden">在手机上预览 & 签到</p>
       </div>
     </a-card>
   </div>
 </template>
 
 <script setup lang="ts">
-import { ref, onBeforeMount, computed } from 'vue';
-import type { PropType } from 'vue';
-import FenceView from '@/components/Fence/view/index.vue';
-import { geoFenceService } from '@/services';
-import { Fence } from '@/model/fence';
-import { message } from 'ant-design-vue';
+import { computed, onMounted, ref } from 'vue';
 import { useRouter } from 'vue-router';
+import { message } from 'ant-design-vue';
+import FenceView from '@/components/Fence/view/index.vue';
+import { useFenceList } from '@/composables/useFence';
 import { RouteEnum } from '@/router/enum';
 
 defineOptions({ name: 'Preview' });
 
-const props = defineProps({
-  gfids: {
-    type: Array as PropType<number[]>,
-    default: () => [],
+const props = withDefaults(
+  defineProps<{
+    gfids?: number[];
+  }>(),
+  {
+    gfids: () => [],
   },
-});
+);
 
-const fences = ref<Fence[]>([]);
-
+const router = useRouter();
+const { fences, refresh } = useFenceList();
 const checkedGfids = ref([...props.gfids]);
+
 const checkedFences = computed(() =>
   fences.value.filter(({ gfid }) => checkedGfids.value.includes(gfid)),
 );
@@ -41,7 +45,6 @@ const options = computed(() =>
   fences.value.map(({ name, gfid }) => ({ label: name, value: gfid })),
 );
 
-const router = useRouter();
 const scanUrl = computed(() => {
   const { href } = router.resolve({
     path: RouteEnum.SIGN_IN,
@@ -52,9 +55,8 @@ const scanUrl = computed(() => {
   return `${window.location.origin}${import.meta.env.BASE_URL}/${href}`;
 });
 
-onBeforeMount(async () => {
-  const { results } = await geoFenceService.list({});
-  fences.value = results;
+onMounted(async () => {
+  await refresh();
 
   // 未指定 gfids，默认全选
   if (!props.gfids.length) {
@@ -72,9 +74,8 @@ onBeforeMount(async () => {
 </script>
 
 <style lang="less">
+/* 复选框组的内部节点由 Ant Design 渲染，只能用深层选择器覆盖 */
 .preview {
-  position: relative;
-
   .ant-checkbox-group {
     display: flex;
     flex-direction: column;
@@ -98,43 +99,9 @@ onBeforeMount(async () => {
     }
   }
 
-  .ant-divider {
-    margin-top: 18px;
-    margin-bottom: 18px;
-  }
-
-  .card {
-    position: absolute;
-    top: 20px;
-    right: 20px;
-    z-index: 1;
-    width: 230px;
-  }
-
-  .sign-in {
-    text-align: center;
-    margin: 8px;
-  }
-
   @media (max-width: 767px) {
-    .card {
-      top: auto;
-      right: 12px;
-      bottom: 12px;
-      left: 12px;
-      width: auto;
-      max-height: 45vh;
-      overflow: auto;
-    }
-
     .ant-checkbox-group {
       max-height: 120px;
-    }
-
-    // 手机上无需再扫码预览，隐藏二维码节省空间
-    .ant-qrcode,
-    .sign-in {
-      display: none;
     }
   }
 }

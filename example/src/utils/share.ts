@@ -1,19 +1,13 @@
-import { ref, computed, Ref } from 'vue';
+import { computed, ref } from 'vue';
 
-const isLoading: Ref<boolean> = ref(false);
-const loadingQueue: null[] = [];
+const loadingCount = ref(0);
 
-export const globalLoading = computed({
-  get() {
-    return isLoading.value;
-  },
-  set(value: boolean) {
-    if (value) {
-      loadingQueue.push(null);
-    } else if (loadingQueue.length) {
-      loadingQueue.pop();
-    }
+export const globalLoading = computed(() => loadingCount.value > 0);
 
-    isLoading.value = loadingQueue.length !== 0;
-  },
-});
+export const startLoading = () => {
+  loadingCount.value += 1;
+};
+
+export const stopLoading = () => {
+  loadingCount.value = Math.max(loadingCount.value - 1, 0);
+};

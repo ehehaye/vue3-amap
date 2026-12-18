@@ -1,10 +1,10 @@
 <template>
-  <div class="w-100 h-100">
+  <div class="h-full w-full">
     <a-map-map :map-style="isDark ? 'dark' : 'normal'">
       <slot />
       <a-map-fit-view />
       <a-map-vector
-        v-for="config in fences"
+        v-for="config in props.fences"
         :key="config.gfid"
         :config="config"
       />
@@ -13,20 +13,17 @@
 </template>
 
 <script setup lang="ts">
-import type { PropType } from 'vue';
-import { Fence } from '@/model/fence';
 import { isDark } from '@/composables/theme';
+import type { Fence } from '@/model/fence';
 
-defineOptions({
-  name: 'FenceView',
-});
+defineOptions({ name: 'FenceView' });
 
-defineProps({
-  fences: {
-    type: Array as PropType<Fence[]>,
-    default: () => [],
+const props = withDefaults(
+  defineProps<{
+    fences?: Fence[];
+  }>(),
+  {
+    fences: () => [],
   },
-});
+);
 </script>
-
-<style></style>

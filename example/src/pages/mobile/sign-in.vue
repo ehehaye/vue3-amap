@@ -1,55 +1,61 @@
 <template>
   <fence-view :fences="fences">
-    <a-button class="sign-in__button" shape="round" @click="handleSubmit">
+    <a-button
+      class="absolute! bottom-[90px] right-[120px] z-[1]"
+      shape="round"
+      :loading="loading"
+      @click="handleSubmit"
+    >
       <check-outlined />签到
     </a-button>
-    <position-watcher @update:position="position = $event" />
+    <position-watcher @update:position="handlePositionUpdate" />
   </fence-view>
 </template>
 
 <script setup lang="ts">
-import { onBeforeMount, ref } from 'vue';
-import type { PropType } from 'vue';
-import { geoFenceService } from '@/services';
+import { onMounted, ref } from 'vue';
 import { message } from 'ant-design-vue';
 import { CheckOutlined } from '@ant-design/icons-vue';
 import FenceView from '@/components/Fence/view/index.vue';
 import PositionWatcher from '@/components/PositionWatcher/index.vue';
-import { Fence } from '@/model/fence';
+import { useFenceCheck, useFenceList } from '@/composables/useFence';
 
-const props = defineProps({
-  gfids: {
-    type: Array as PropType<number[]>,
-    default: () => [],
+defineOptions({ name: 'SignIn' });
+
+const props = withDefaults(
+  defineProps<{
+    gfids?: number[];
+  }>(),
+  {
+    gfids: () => [],
   },
-});
+);
 
-const fences = ref<Fence[]>([]);
-const position = ref<AMap.Vector2>(null);
+const { fences, refresh } = useFenceList({ gfids: props.gfids });
+const { loading, check } = useFenceCheck();
+const position = ref<[number, number] | null>(null);
 
-onBeforeMount(async () => {
-  const { results } = await geoFenceService.list({ gfids: props.gfids });
-  fences.value = results;
-});
+onMounted(() => refresh());
+
+const handlePositionUpdate = (next: [number, number]) => {
+  position.value = next;
+};
 
 const handleSubmit = async () => {
-  const isWithinFences = await geoFenceService.isWithinFences({
+  if (!position.value) {
+    message.warning('正在获取定位，请稍候');
+    return;
+  }
+
+  const isInFence = await check({
     location: position.value,
     gfids: props.gfids,
   });
-  if (isWithinFences) {
+
+  if (isInFence) {
     message.success('签到成功！');
   } else {
     message.error('签到失败，不在指定区域！');
   }
 };
 </script>
-
-<style lang="less">
-.sign-in__button {
-  position: absolute !important;
-  right: 120px;
-  bottom: 90px;
-  z-index: 1;
-}
-</style>

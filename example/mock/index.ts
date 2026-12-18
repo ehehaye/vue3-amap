@@ -1,9 +1,9 @@
 /* eslint-disable max-len */
 import Adaptor from 'axios-mock-adapter';
-import request from '@/utils/request';
+import { httpClient } from '@/api';
 import { message } from 'ant-design-vue';
 
-const adaptor = new Adaptor(request, { delayResponse: 600 });
+const adaptor = new Adaptor(httpClient, { delayResponse: 600 });
 
 adaptor.onGet(/\/geofence\/list/).reply((config) => [
   200,

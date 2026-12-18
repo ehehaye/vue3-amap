@@ -1,7 +1,7 @@
 import { createRouter, createWebHashHistory } from 'vue-router';
 import { toArray } from '@/utils/index';
 import { RouteEnum } from '@/router/enum';
-import { globalLoading } from '@/utils/share';
+import { startLoading, stopLoading } from '@/utils/share';
 
 const router = createRouter({
   history: createWebHashHistory(),
@@ -54,11 +54,15 @@ const router = createRouter({
 });
 
 router.beforeEach(() => {
-  globalLoading.value = true;
+  startLoading();
 });
 
 router.afterEach(() => {
-  globalLoading.value = false;
+  stopLoading();
+});
+
+router.onError(() => {
+  stopLoading();
 });
 
 export default router;

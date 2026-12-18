@@ -2,24 +2,24 @@
   <a-auto-complete
     autofocus
     allow-clear
-    class="auto-complete"
+    class="absolute! z-[1] w-[300px]"
     :options="options"
     placeholder="输入地名进行搜索"
     :style="inputStyle"
     :status="status"
-    @search="onSearch"
-    @select="onSelect"
+    @search="handleSearch"
+    @select="handleSelect"
   >
     <template #option="item">
       <a-list-item>
         <a-list-item-meta>
           <template #title>
-            <p class="ellipsis" :title="item.value">
+            <p class="truncate" :title="item.value">
               {{ item.value }}
             </p>
           </template>
           <template v-if="typeof item.address === 'string'" #description>
-            <p class="ellipsis" :title="item.address">
+            <p class="truncate" :title="item.address">
               {{ item.address }}
             </p>
           </template>
@@ -36,21 +36,30 @@
 </template>
 
 <script setup lang="ts">
-import { assistantService } from '@/services';
 import { computed, ref } from 'vue';
-import { Tip } from '@/model/inputtips';
+import type { CSSProperties } from 'vue';
 import { debounce } from '@rthx/utils';
+import type { Tip } from '@/model/inputtips';
 import { isMobile } from '@/composables/breakpoints';
+import { useInputTips } from '@/composables/useInputTips';
 
 defineOptions({ name: 'AutoComplete' });
-const props = defineProps({
-  position: {
-    type: Object,
-    default: () => ({ top: '40px', left: '90px' }),
-  },
-});
 
-const inputStyle = computed(() =>
+const props = withDefaults(
+  defineProps<{
+    position?: CSSProperties;
+  }>(),
+  {
+    position: () => ({ top: '40px', left: '90px' }),
+  },
+);
+
+type TipOption = Omit<Tip, 'location'> & {
+  location?: string;
+  value: string;
+};
+
+const inputStyle = computed<CSSProperties>(() =>
   isMobile.value
     ? {
         ...props.position,
@@ -61,33 +70,30 @@ const inputStyle = computed(() =>
     : props.position,
 );
 
-const selectedPos = ref<AMap.Vector2>(null);
-const options = ref<(Tip & { value: string })[]>([]);
-const status = ref<'warning' | 'error' | ''>('');
+const { tips, loading, error, search } = useInputTips();
+const selectedPos = ref<[number, number] | null>(null);
 
-const onSearch = debounce(async (keywords: string) => {
-  if (!keywords) return;
+const options = computed<TipOption[]>(() =>
+  tips.value.map((tip) => ({ ...tip, value: tip.name })),
+);
 
-  try {
-    status.value = 'warning';
-    const tips = await assistantService.inputtips({ keywords });
-    options.value = tips.map((el) => Object.assign(el, { value: el.name }));
-    status.value = '';
-  } catch (e) {
-    status.value = 'error';
-    throw e;
-  }
-}, 1000);
+const status = computed<'warning' | 'error' | ''>(() => {
+  if (loading.value) return 'warning';
+  return error.value ? 'error' : '';
+});
 
-const onSelect = (e, { location }) => {
-  selectedPos.value = location.split(',');
+const searchTips = debounce(search, 1000);
+
+const handleSearch = (value: string) => {
+  searchTips(value);
+};
+
+const handleSelect = (_value: string, option: TipOption) => {
+  if (!option.location) return;
+
+  const [lng, lat] = option.location.split(',').map(Number);
+  if (!Number.isFinite(lng) || !Number.isFinite(lat)) return;
+
+  selectedPos.value = [lng, lat];
 };
 </script>
-
-<style lang="less">
-.auto-complete {
-  position: absolute;
-  z-index: 1;
-  width: 300px;
-}
-</style>
