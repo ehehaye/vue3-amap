@@ -3,7 +3,7 @@
     <a-layout class="bg-app-bg!">
       <page-header />
       <page-main />
-      <page-footer />
+      <page-footer class="max-md:hidden" />
     </a-layout>
   </a-layout>
 </template>
